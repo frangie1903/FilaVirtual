@@ -193,7 +193,7 @@ public partial class ServicioViewModel : BaseViewModel
         bool confirmar =
             await Shell.Current.DisplayAlert(
                 "Eliminar servicio",
-                $"¿Deseas eliminar el servicio {servicio.Nombre}?",
+                $"¿Deseas eliminar el servicio {servicio.Nombre}? Los negocios dejarán de ofrecerlo.",
                 "Eliminar",
                 "Cancelar");
 
@@ -202,8 +202,14 @@ public partial class ServicioViewModel : BaseViewModel
 
         try
         {
-            await _data.InitializeAsync();
-            await _data.EliminarAsync(servicio);
+            int servicioId = servicio.Id;
+
+            await _data.EjecutarEnTransaccionAsync(db =>
+            {
+                // Los negocios dejan de ofrecer este servicio.
+                db.Execute("DELETE FROM NegocioServicio WHERE ServicioId = ?", servicioId);
+                db.Delete<Servicio>(servicioId);
+            });
 
             Servicios.Remove(servicio);
 
@@ -216,6 +222,27 @@ public partial class ServicioViewModel : BaseViewModel
                 "Error",
                 $"No se pudo eliminar el servicio: {ex.Message}",
                 "Aceptar");
+        }
+    }
+
+    // Botón "Eliminar" del formulario (solo en modo edición).
+    [RelayCommand]
+    private async Task EliminarActualAsync()
+    {
+        if (!EstaEditando)
+            return;
+
+        var actual = await _data.ObtenerPorIdAsync<Servicio>(Id);
+
+        if (actual is null)
+            return;
+
+        await EliminarAsync(actual);
+
+        if (await _data.ObtenerPorIdAsync<Servicio>(Id) is null)
+        {
+            LimpiarFormulario();
+            await Shell.Current.GoToAsync("..");
         }
     }
 

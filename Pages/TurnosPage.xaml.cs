@@ -1,33 +1,16 @@
-<<<<<<< Updated upstream
-using FilaVirtual.Services;
-=======
 using FilaVirtual.Models;
 using FilaVirtual.ViewModels;
->>>>>>> Stashed changes
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FilaVirtual.Pages;
 
 public partial class TurnosPage : ContentPage
 {
-<<<<<<< Updated upstream
-    private readonly MemoryDataService _data;
-=======
     private readonly TurnoViewModel _viewModel;
->>>>>>> Stashed changes
 
     public TurnosPage()
     {
         InitializeComponent();
-<<<<<<< Updated upstream
-        _data = Application.Current!.Handler!.MauiContext!.Services.GetRequiredService<MemoryDataService>();
-        TurnosCollection.ItemsSource = _data.Turnos;
-    }
-
-    private async void OnNuevoTurnoClicked(object sender, EventArgs e)
-        => await Shell.Current.GoToAsync("TurnoFormPage");
-}
-=======
 
         _viewModel = Application.Current!
             .Handler!
@@ -49,6 +32,10 @@ public partial class TurnosPage : ContentPage
         object? sender,
         EventArgs e)
     {
+        // Este ViewModel se comparte con el formulario: se limpia antes de
+        // abrir "Nuevo" para que los campos aparezcan vacíos.
+        _viewModel.LimpiarFormularioCommand.Execute(null);
+
         // Admin: formulario manual de siempre. Cliente: flujo de ticket automático.
         await Shell.Current.GoToAsync(
             _viewModel.EsAdmin
@@ -56,12 +43,13 @@ public partial class TurnosPage : ContentPage
                 : "//ClienteMenu/NuevoTicketPage");
     }
 
-    private async void OnEditarTurnoClicked(
+    private async void OnTurnoTapped(
         object? sender,
-        EventArgs e)
+        TappedEventArgs e)
     {
-        if (sender is not Button boton ||
-            boton.BindingContext is not Turno turno)
+        // Solo el Admin edita turnos; el Cliente usa "Nuevo ticket".
+        if (!_viewModel.EsAdmin ||
+            sender is not BindableObject { BindingContext: Turno turno })
         {
             return;
         }
@@ -85,4 +73,3 @@ public partial class TurnosPage : ContentPage
             .ExecuteAsync(turno);
     }
 }
->>>>>>> Stashed changes

@@ -41,16 +41,41 @@ public class AuthService
     }
 
     /// <summary>
-    /// Registro público: SIEMPRE crea un Cliente. Un Admin solo se crea
-    /// desde la siembra inicial o directamente en la base de datos.
+    /// "Crear cuenta": registro público. SIEMPRE crea un Cliente (cuenta + ficha de
+    /// cliente) en una sola transacción e inicia sesión. Un Admin solo se crea desde
+    /// la siembra inicial o directamente en la base de datos.
     /// </summary>
     public async Task<Usuario> RegistrarClienteAsync(
-        string nombre, string correo, string contrasena)
+        string nombre, string correo, string telefono, string contrasena)
     {
         await _data.InitializeAsync();
 
+        // Imprescindible: si el primer usuario en existir fuera un cliente nuevo,
+        // la siembra (que solo corre con la tabla vacía) nunca crearía al admin.
+        await SembrarUsuariosInicialesAsync();
+
         var usuario = CrearUsuario(nombre, correo, contrasena, RolUsuario.Cliente);
-        await _data.InsertarAsync(usuario);
+        string telefonoN = telefono.Trim();
+
+        await _data.EjecutarEnTransaccionAsync(db =>
+        {
+            string correoN = usuario.Correo;
+
+            if (db.Table<Usuario>().FirstOrDefault(u => u.Correo == correoN) is not null)
+                throw new InvalidOperationException("Ya existe una cuenta con ese correo.");
+
+            db.Insert(usuario); // rellena usuario.Id
+
+            db.Insert(new Cliente
+            {
+                UsuarioId = usuario.Id,
+                Nombre = usuario.Nombre,
+                Correo = usuario.Correo,
+                Telefono = telefonoN
+            });
+        });
+
+        _sesion.Iniciar(usuario);
         return usuario;
     }
 
@@ -72,7 +97,29 @@ public class AuthService
                 "Cliente demo", "demo@filavirtual.com", "Fila123", RolUsuario.Cliente));
         }
 
+        await VincularClientesAsync();
+
         _sembrado = true;
+    }
+
+    // Toda cuenta de rol Cliente debe tener su ficha de Cliente (así el Admin la ve en
+    // "Clientes"). Rellena las que falten, p. ej. el usuario demo creado antes.
+    private async Task VincularClientesAsync()
+    {
+        var usuarios = await _data.ObtenerTodosAsync<Usuario>();
+        var clientes = await _data.ObtenerTodosAsync<Cliente>();
+        var enlazados = clientes.Select(c => c.UsuarioId).ToHashSet();
+
+        foreach (var u in usuarios.Where(u => u.Rol == RolUsuario.Cliente && !enlazados.Contains(u.Id)))
+        {
+            await _data.InsertarAsync(new Cliente
+            {
+                UsuarioId = u.Id,
+                Nombre = u.Nombre,
+                Correo = u.Correo,
+                Telefono = string.Empty
+            });
+        }
     }
 
     public static Usuario CrearUsuario(

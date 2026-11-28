@@ -9,10 +9,11 @@
             Devuelve el usuario y abre la sesión, o null si las credenciales no son válidas.
             </summary>
         </member>
-        <member name="M:FilaVirtual.Services.AuthService.RegistrarClienteAsync(System.String,System.String,System.String)">
+        <member name="M:FilaVirtual.Services.AuthService.RegistrarClienteAsync(System.String,System.String,System.String,System.String)">
             <summary>
-            Registro público: SIEMPRE crea un Cliente. Un Admin solo se crea
-            desde la siembra inicial o directamente en la base de datos.
+            "Crear cuenta": registro público. SIEMPRE crea un Cliente (cuenta + ficha de
+            cliente) en una sola transacción e inicia sesión. Un Admin solo se crea desde
+            la siembra inicial o directamente en la base de datos.
             </summary>
         </member>
         <member name="M:FilaVirtual.Services.TicketService.GenerarAsync(FilaVirtual.Models.Usuario,FilaVirtual.Models.Negocio,FilaVirtual.Models.Sucursal,FilaVirtual.Models.Servicio)">
@@ -23,6 +24,7 @@
             </summary>
         </member>
         <member name="T:FilaVirtual.ViewModels.ClienteViewModel">
+            <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
@@ -43,6 +45,12 @@
         </member>
         <member name="P:FilaVirtual.ViewModels.ClienteViewModel.Telefono">
             <inheritdoc cref="F:FilaVirtual.ViewModels.ClienteViewModel.telefono"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.ClienteViewModel.Contrasena">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.ClienteViewModel.contrasena"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.ClienteViewModel.ContrasenaError">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.ClienteViewModel.contrasenaError"/>
         </member>
         <member name="M:FilaVirtual.ViewModels.ClienteViewModel.OnIdChanged(System.Int32)">
             <summary>Executes the logic for when <see cref="P:FilaVirtual.ViewModels.ClienteViewModel.Id"/> just changed.</summary>
@@ -72,6 +80,12 @@
         </member>
         <member name="P:FilaVirtual.ViewModels.ClienteViewModel.LimpiarCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.ClienteViewModel.Limpiar"/>.</summary>
+        </member>
+        <member name="F:FilaVirtual.ViewModels.ClienteViewModel.eliminarActualCommand">
+            <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.ClienteViewModel.EliminarActualCommand"/>.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.ClienteViewModel.EliminarActualCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.ClienteViewModel.EliminarActualAsync"/>.</summary>
         </member>
         <member name="T:FilaVirtual.ViewModels.ColaNegocioViewModel">
             <summary>
@@ -158,6 +172,7 @@
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="P:FilaVirtual.ViewModels.NegocioViewModel.Negocios">
             <inheritdoc cref="F:FilaVirtual.ViewModels.NegocioViewModel.negocios"/>
@@ -196,6 +211,12 @@
         </member>
         <member name="P:FilaVirtual.ViewModels.NegocioViewModel.EliminarCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.NegocioViewModel.EliminarAsync(FilaVirtual.Models.Negocio)"/>.</summary>
+        </member>
+        <member name="F:FilaVirtual.ViewModels.NegocioViewModel.eliminarActualCommand">
+            <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.NegocioViewModel.EliminarActualCommand"/>.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.NegocioViewModel.EliminarActualCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.NegocioViewModel.EliminarActualAsync"/>.</summary>
         </member>
         <member name="F:FilaVirtual.ViewModels.NegocioViewModel.limpiarFormularioCommand">
             <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.NegocioViewModel.LimpiarFormularioCommand"/>.</summary>
@@ -246,6 +267,73 @@
         </member>
         <member name="P:FilaVirtual.ViewModels.NuevoTicketViewModel.VerMisTicketsCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.NuevoTicketViewModel.VerMisTicketsAsync"/>.</summary>
+        </member>
+        <member name="T:FilaVirtual.ViewModels.QrScannerViewModel">
+            <summary>
+            CLIENTE: escanea el QR de una sucursal -> se crea el negocio (si no existía en
+            este teléfono) -> se genera el turno.
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="M:FilaVirtual.ViewModels.QrScannerViewModel.ProcesarAsync(System.String)">
+            <summary>true = el QR era válido y se procesó; false = se puede seguir escaneando.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.Escaneando">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.QrScannerViewModel.escaneando"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.Aviso">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.QrScannerViewModel.aviso"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.AvisoNuevo">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.QrScannerViewModel.avisoNuevo"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.NegocioTexto">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.QrScannerViewModel.negocioTexto"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.SucursalTexto">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.QrScannerViewModel.sucursalTexto"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.HorarioTexto">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.QrScannerViewModel.horarioTexto"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.ServicioSeleccionado">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.QrScannerViewModel.servicioSeleccionado"/>
+        </member>
+        <member name="F:FilaVirtual.ViewModels.QrScannerViewModel.generarTicketCommand">
+            <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.QrScannerViewModel.GenerarTicketCommand"/>.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.QrScannerViewModel.GenerarTicketCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.QrScannerViewModel.GenerarTicketAsync"/>.</summary>
+        </member>
+        <member name="T:FilaVirtual.ViewModels.RegistroClienteViewModel">
+            <summary>
+            "Crear cuenta": el cliente se registra solo (datos + contraseña).
+            Crea el usuario (rol Cliente) y su ficha de cliente, e inicia sesión.
+            </summary>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.RegistroClienteViewModel.Nombre">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.RegistroClienteViewModel.nombre"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.RegistroClienteViewModel.Correo">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.RegistroClienteViewModel.correo"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.RegistroClienteViewModel.Telefono">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.RegistroClienteViewModel.telefono"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.RegistroClienteViewModel.Contrasena">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.RegistroClienteViewModel.contrasena"/>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.RegistroClienteViewModel.ConfirmarContrasena">
+            <inheritdoc cref="F:FilaVirtual.ViewModels.RegistroClienteViewModel.confirmarContrasena"/>
+        </member>
+        <member name="F:FilaVirtual.ViewModels.RegistroClienteViewModel.crearCuentaCommand">
+            <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.RegistroClienteViewModel.CrearCuentaCommand"/>.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.RegistroClienteViewModel.CrearCuentaCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.RegistroClienteViewModel.CrearCuentaAsync"/>.</summary>
         </member>
         <member name="T:FilaVirtual.ViewModels.DiaHorarioEditable">
             <inheritdoc/>
@@ -302,6 +390,7 @@
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="M:FilaVirtual.ViewModels.RegistroNegocioViewModel.InicializarAsync(System.Int32)">
             <summary>
@@ -338,6 +427,12 @@
         <member name="P:FilaVirtual.ViewModels.RegistroNegocioViewModel.QuitarSucursalCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.RegistroNegocioViewModel.QuitarSucursal(FilaVirtual.ViewModels.SucursalEditable)"/>.</summary>
         </member>
+        <member name="F:FilaVirtual.ViewModels.RegistroNegocioViewModel.eliminarCommand">
+            <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.RegistroNegocioViewModel.EliminarCommand"/>.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.RegistroNegocioViewModel.EliminarCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.RegistroNegocioViewModel.EliminarAsync"/>.</summary>
+        </member>
         <member name="F:FilaVirtual.ViewModels.RegistroNegocioViewModel.guardarCommand">
             <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.RegistroNegocioViewModel.GuardarCommand"/>.</summary>
         </member>
@@ -345,6 +440,7 @@
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.RegistroNegocioViewModel.GuardarAsync"/>.</summary>
         </member>
         <member name="T:FilaVirtual.ViewModels.ServicioViewModel">
+            <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
@@ -389,6 +485,12 @@
         <member name="P:FilaVirtual.ViewModels.ServicioViewModel.EliminarCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.ServicioViewModel.EliminarAsync(FilaVirtual.Models.Servicio)"/>.</summary>
         </member>
+        <member name="F:FilaVirtual.ViewModels.ServicioViewModel.eliminarActualCommand">
+            <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.ServicioViewModel.EliminarActualCommand"/>.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.ServicioViewModel.EliminarActualCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.ServicioViewModel.EliminarActualAsync"/>.</summary>
+        </member>
         <member name="F:FilaVirtual.ViewModels.ServicioViewModel.limpiarFormularioCommand">
             <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.ServicioViewModel.LimpiarFormularioCommand"/>.</summary>
         </member>
@@ -396,6 +498,7 @@
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.ServicioViewModel.LimpiarFormulario"/>.</summary>
         </member>
         <member name="T:FilaVirtual.ViewModels.TurnoViewModel">
+            <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
@@ -452,6 +555,12 @@
         <member name="P:FilaVirtual.ViewModels.TurnoViewModel.EliminarCommand">
             <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.TurnoViewModel.EliminarAsync(FilaVirtual.Models.Turno)"/>.</summary>
         </member>
+        <member name="F:FilaVirtual.ViewModels.TurnoViewModel.eliminarActualCommand">
+            <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.TurnoViewModel.EliminarActualCommand"/>.</summary>
+        </member>
+        <member name="P:FilaVirtual.ViewModels.TurnoViewModel.EliminarActualCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:FilaVirtual.ViewModels.TurnoViewModel.EliminarActualAsync"/>.</summary>
+        </member>
         <member name="F:FilaVirtual.ViewModels.TurnoViewModel.limpiarFormularioCommand">
             <summary>The backing field for <see cref="P:FilaVirtual.ViewModels.TurnoViewModel.LimpiarFormularioCommand"/>.</summary>
         </member>
@@ -484,6 +593,12 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Telefono">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Telefono" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Contrasena">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Contrasena" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ContrasenaError">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ContrasenaError" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Titulo">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Titulo" generated properties.</summary>
@@ -538,6 +653,33 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TicketGenerado">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TicketGenerado" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Escaneando">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Escaneando" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Confirmando">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Confirmando" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Aviso">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Aviso" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.AvisoNuevo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "AvisoNuevo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HayAvisoNuevo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HayAvisoNuevo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SucursalTexto">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SucursalTexto" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HorarioTexto">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HorarioTexto" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmarContrasenaError">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmarContrasenaError" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ConfirmarContrasena">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ConfirmarContrasena" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Abierto">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Abierto" generated properties.</summary>
@@ -617,6 +759,12 @@
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Telefono">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Telefono" generated properties.</summary>
         </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Contrasena">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Contrasena" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ContrasenaError">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ContrasenaError" generated properties.</summary>
+        </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Titulo">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Titulo" generated properties.</summary>
         </member>
@@ -670,6 +818,33 @@
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TicketGenerado">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TicketGenerado" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Escaneando">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Escaneando" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Confirmando">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Confirmando" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Aviso">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Aviso" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.AvisoNuevo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "AvisoNuevo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HayAvisoNuevo">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HayAvisoNuevo" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SucursalTexto">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SucursalTexto" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HorarioTexto">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HorarioTexto" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmarContrasenaError">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmarContrasenaError" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ConfirmarContrasena">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ConfirmarContrasena" generated properties.</summary>
         </member>
         <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Abierto">
             <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Abierto" generated properties.</summary>
@@ -740,6 +915,8 @@
             <inheritdoc/>
             <inheritdoc/>
             <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
         </member>
         <member name="M:CommunityToolkit.Mvvm.ComponentModel.__Internals.__ObservableValidatorExtensions.CreateAllPropertiesValidator(FilaVirtual.ViewModels.ClienteViewModel)">
             <summary>
@@ -775,6 +952,20 @@
             </summary>
             <param name="_">Dummy parameter, only used to disambiguate the method signature.</param>
             <returns>A validation stub for <see cref="T:FilaVirtual.ViewModels.NuevoTicketViewModel"/> objects.</returns>
+        </member>
+        <member name="M:CommunityToolkit.Mvvm.ComponentModel.__Internals.__ObservableValidatorExtensions.CreateAllPropertiesValidator(FilaVirtual.ViewModels.QrScannerViewModel)">
+            <summary>
+            Creates a validation stub for <see cref="T:FilaVirtual.ViewModels.QrScannerViewModel"/> objects.
+            </summary>
+            <param name="_">Dummy parameter, only used to disambiguate the method signature.</param>
+            <returns>A validation stub for <see cref="T:FilaVirtual.ViewModels.QrScannerViewModel"/> objects.</returns>
+        </member>
+        <member name="M:CommunityToolkit.Mvvm.ComponentModel.__Internals.__ObservableValidatorExtensions.CreateAllPropertiesValidator(FilaVirtual.ViewModels.RegistroClienteViewModel)">
+            <summary>
+            Creates a validation stub for <see cref="T:FilaVirtual.ViewModels.RegistroClienteViewModel"/> objects.
+            </summary>
+            <param name="_">Dummy parameter, only used to disambiguate the method signature.</param>
+            <returns>A validation stub for <see cref="T:FilaVirtual.ViewModels.RegistroClienteViewModel"/> objects.</returns>
         </member>
         <member name="M:CommunityToolkit.Mvvm.ComponentModel.__Internals.__ObservableValidatorExtensions.CreateAllPropertiesValidator(FilaVirtual.ViewModels.RegistroNegocioViewModel)">
             <summary>

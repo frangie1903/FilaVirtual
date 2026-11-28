@@ -3,24 +3,11 @@
     x:Class="FilaVirtual.Pages.TurnoFormPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    Title="Nuevo turno"
+    Title="{Binding TituloFormulario}"
     BackgroundColor="#F7F9FD"
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*,Auto">
-<<<<<<< Updated upstream
-        <Grid Grid.Row="0" Padding="20,20,20,10" ColumnDefinitions="35,*">
-            <Button Text="‹" FontSize="30" TextColor="#344054" BackgroundColor="Transparent"
-                    Padding="0" HeightRequest="42" Clicked="OnCancelarClicked"/>
-            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Margin="-35,0,0,0" Spacing="2">
-                <Label Text="Nuevo turno" FontSize="21" FontAttributes="Bold"
-                       TextColor="#101828" HorizontalTextAlignment="Center"/>
-                <Label Text="Completa los datos del turno" FontSize="12"
-                       TextColor="#667085" HorizontalTextAlignment="Center"/>
-            </VerticalStackLayout>
-        </Grid>
-
-=======
 
         <!-- ENCABEZADO -->
         <Grid Grid.Row="0"
@@ -43,7 +30,7 @@
                 Spacing="2">
 
                 <Label
-                    Text="Nuevo turno"
+                    Text="{Binding TituloFormulario}"
                     FontSize="21"
                     FontAttributes="Bold"
                     TextColor="#101828"
@@ -59,35 +46,8 @@
         </Grid>
 
         <!-- FORMULARIO -->
->>>>>>> Stashed changes
         <ScrollView Grid.Row="1">
-            <VerticalStackLayout Padding="20,6,20,18" Spacing="12">
-                <Label Text="Número de turno" FontSize="12" FontAttributes="Bold" TextColor="#1D2939"/>
-                <Entry x:Name="NumeroEntry" Placeholder="Ej. A-025" BackgroundColor="White"
-                       TextColor="#101828" PlaceholderColor="#98A2B3" HeightRequest="44"/>
 
-<<<<<<< Updated upstream
-                <Label Text="Negocio" FontSize="12" FontAttributes="Bold" TextColor="#1D2939"/>
-                <Entry x:Name="NegocioEntry" Placeholder="Nombre del negocio" BackgroundColor="White"
-                       TextColor="#101828" PlaceholderColor="#98A2B3" HeightRequest="44"/>
-
-                <Label Text="Servicio" FontSize="12" FontAttributes="Bold" TextColor="#1D2939"/>
-                <Entry x:Name="ServicioEntry" Placeholder="Servicio solicitado" BackgroundColor="White"
-                       TextColor="#101828" PlaceholderColor="#98A2B3" HeightRequest="44"/>
-
-                <Label Text="Fecha" FontSize="12" FontAttributes="Bold" TextColor="#1D2939"/>
-                <DatePicker x:Name="FechaPicker" BackgroundColor="White" TextColor="#101828"
-                            Format="dd/MM/yyyy" HeightRequest="44"/>
-
-                <Label Text="Hora aproximada" FontSize="12" FontAttributes="Bold" TextColor="#1D2939"/>
-                <TimePicker x:Name="HoraPicker" BackgroundColor="White" TextColor="#101828"
-                            Format="hh:mm tt" HeightRequest="44"/>
-
-                <Label Text="Personas delante" FontSize="12" FontAttributes="Bold" TextColor="#1D2939"/>
-                <Entry x:Name="PersonasEntry" Placeholder="Ej. 3" Keyboard="Numeric"
-                       BackgroundColor="White" TextColor="#101828" PlaceholderColor="#98A2B3"
-                       HeightRequest="44"/>
-=======
             <VerticalStackLayout
                 Padding="20,6,20,18"
                 Spacing="12">
@@ -221,38 +181,37 @@
                     Text="{Binding EstadoError}"
                     TextColor="Red"
                     FontSize="11" />
->>>>>>> Stashed changes
 
-                <Label Text="Estado" FontSize="12" FontAttributes="Bold" TextColor="#1D2939"/>
-                <Picker x:Name="EstadoPicker" Title="Selecciona el estado" BackgroundColor="White"
-                        TextColor="#101828" HeightRequest="44">
-                    <Picker.Items>
-                        <x:String>En espera</x:String>
-                        <x:String>Atendiendo</x:String>
-                        <x:String>Completado</x:String>
-                        <x:String>Cancelado</x:String>
-                    </Picker.Items>
-                </Picker>
             </VerticalStackLayout>
         </ScrollView>
 
-<<<<<<< Updated upstream
-        <Button Grid.Row="2" Text="▣  Guardar turno" Margin="20,8,20,18"
-                HeightRequest="50" CornerRadius="12" BackgroundColor="#087BF5"
-                TextColor="White" FontAttributes="Bold" Clicked="OnGuardarClicked"/>
-=======
-        <!-- BOTÓN GUARDAR -->
-        <Button
+        <!-- BOTONES -->
+        <VerticalStackLayout
             Grid.Row="2"
-            Text="▣  Guardar turno"
             Margin="20,8,20,18"
-            HeightRequest="50"
-            CornerRadius="12"
-            BackgroundColor="#087BF5"
-            TextColor="White"
-            FontAttributes="Bold"
-            Command="{Binding GuardarCommand}" />
+            Spacing="10">
 
->>>>>>> Stashed changes
+            <Button
+                Text="▣  Guardar turno"
+                HeightRequest="50"
+                CornerRadius="12"
+                BackgroundColor="#087BF5"
+                TextColor="White"
+                FontAttributes="Bold"
+                Command="{Binding GuardarCommand}" />
+
+            <!-- Solo en modo edición -->
+            <Button
+                Text="Eliminar turno"
+                IsVisible="{Binding EstaEditando}"
+                HeightRequest="48"
+                CornerRadius="12"
+                BackgroundColor="#FEE4E2"
+                TextColor="#B42318"
+                FontAttributes="Bold"
+                Command="{Binding EliminarActualCommand}" />
+
+        </VerticalStackLayout>
+
     </Grid>
 </ContentPage>

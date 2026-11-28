@@ -272,7 +272,11 @@ public partial class TurnoViewModel : BaseViewModel
     [RelayCommand]
     private async Task EliminarAsync(Turno? turno)
     {
-        if (turno is null || !_sesion.EsAdmin)
+        if (turno is null)
+            return;
+
+        // El Admin puede borrar cualquiera; el Cliente solo sus propios tickets.
+        if (!_sesion.EsAdmin && turno.UsuarioId != (_sesion.UsuarioActual?.Id ?? -1))
             return;
 
         bool confirmar =
@@ -301,6 +305,28 @@ public partial class TurnoViewModel : BaseViewModel
                 "Error",
                 $"No se pudo eliminar el turno: {ex.Message}",
                 "Aceptar");
+        }
+    }
+
+    // Botón "Eliminar" del formulario (solo en modo edición).
+    [RelayCommand]
+    private async Task EliminarActualAsync()
+    {
+        if (!EstaEditando)
+            return;
+
+        int turnoId = Id;
+        var actual = await _data.ObtenerPorIdAsync<Turno>(turnoId);
+
+        if (actual is null)
+            return;
+
+        await EliminarAsync(actual);
+
+        if (await _data.ObtenerPorIdAsync<Turno>(turnoId) is null)
+        {
+            LimpiarFormulario();
+            await Shell.Current.GoToAsync("..");
         }
     }
 

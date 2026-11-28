@@ -255,7 +255,11 @@
                         FontSize="12"
                         FontAttributes="Bold"
                         TextColor="#0754D6"
-                        HorizontalTextAlignment="Center" />
+                        HorizontalTextAlignment="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCrearCuentaTapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
 
                 </VerticalStackLayout>
 

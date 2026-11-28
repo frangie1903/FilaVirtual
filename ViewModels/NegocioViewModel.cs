@@ -193,7 +193,7 @@ public partial class NegocioViewModel : BaseViewModel
         bool confirmar =
             await Shell.Current.DisplayAlert(
                 "Eliminar negocio",
-                $"¿Deseas eliminar el negocio {negocio.Nombre}?",
+                $"¿Deseas eliminar el negocio {negocio.Nombre}? También se eliminarán sus sucursales, servicios asignados y accesos.",
                 "Eliminar",
                 "Cancelar");
 
@@ -203,12 +203,16 @@ public partial class NegocioViewModel : BaseViewModel
         try
         {
             await _data.InitializeAsync();
-            await _data.EliminarAsync(negocio);
+            await _data.EliminarNegocioCompletoAsync(negocio.Id);
 
             Negocios.Remove(negocio);
 
             await _dialog.MostrarExitoAsync(
                 "El negocio fue eliminado correctamente.");
+        }
+        catch (InvalidOperationException ex)
+        {
+            await Shell.Current.DisplayAlert("No se pudo eliminar", ex.Message, "Aceptar");
         }
         catch (Exception ex)
         {
@@ -216,6 +220,28 @@ public partial class NegocioViewModel : BaseViewModel
                 "Error",
                 $"No se pudo eliminar el negocio: {ex.Message}",
                 "Aceptar");
+        }
+    }
+
+    // Botón "Eliminar" del formulario (solo en modo edición). Reutiliza la
+    // confirmación de la lista y, si se borró, vuelve a la pantalla anterior.
+    [RelayCommand]
+    private async Task EliminarActualAsync()
+    {
+        if (!EstaEditando)
+            return;
+
+        var actual = await _data.ObtenerPorIdAsync<Negocio>(Id);
+
+        if (actual is null)
+            return;
+
+        await EliminarAsync(actual);
+
+        if (await _data.ObtenerPorIdAsync<Negocio>(Id) is null)
+        {
+            LimpiarFormulario();
+            await Shell.Current.GoToAsync("..");
         }
     }
 

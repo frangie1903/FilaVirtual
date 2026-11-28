@@ -1,53 +1,17 @@
-<<<<<<< Updated upstream
-using FilaVirtual.Services;
-=======
 using FilaVirtual.Models;
 using FilaVirtual.ViewModels;
->>>>>>> Stashed changes
 using Microsoft.Extensions.DependencyInjection;
 
 namespace FilaVirtual.Pages;
 
 public class ClientesPage : ContentPage
 {
-<<<<<<< Updated upstream
-    private readonly MemoryDataService _data;
-    private readonly CollectionView _list = new();
-=======
     private readonly ClienteViewModel _viewModel;
     private readonly CollectionView _lista;
->>>>>>> Stashed changes
 
     public ClientesPage()
     {
         Title = "Clientes";
-<<<<<<< Updated upstream
-        _data = Application.Current!.Handler!.MauiContext!.Services.GetRequiredService<MemoryDataService>();
-        BackgroundColor = Color.FromArgb("#F5F7FC");
-        _list.SelectionMode = SelectionMode.None;
-        _list.ItemTemplate = new DataTemplate(() =>
-        {
-            var label = new Label { FontSize = 15, TextColor = Color.FromArgb("#1E293B") };
-            label.SetBinding(Label.TextProperty, ".");
-            return new Border { BackgroundColor = Colors.White, Stroke = Color.FromArgb("#E5EAF2"), Padding = 15, Margin = new Thickness(0,0,0,10), StrokeShape = new Microsoft.Maui.Controls.Shapes.RoundRectangle { CornerRadius = 12 }, Content = label };
-        });
-        var add = new Button { Text = "+  Nuevo cliente", BackgroundColor = Color.FromArgb("#087BF5"), TextColor = Colors.White, CornerRadius = 12, HeightRequest = 50, Margin = new Thickness(20,8,20,18) };
-        add.Clicked += async (_, _) => await Shell.Current.GoToAsync("ClienteFormPage");
-        Content = new Grid { RowDefinitions = { new RowDefinition(GridLength.Auto), new RowDefinition(GridLength.Star), new RowDefinition(GridLength.Auto) }, Children =
-        {
-            new VerticalStackLayout { Padding = new Thickness(20,24,20,10), Children = { new Label { Text = "Clientes", FontSize = 28, FontAttributes = FontAttributes.Bold, TextColor = Color.FromArgb("#101828") }, new Label { Text = "Personas registradas", FontSize = 13, TextColor = Color.FromArgb("#667085") } } },
-            _list, add
-        }};
-        Grid.SetRow(_list, 1); Grid.SetRow(add, 2);
-    }
-
-    protected override void OnAppearing()
-    {
-        base.OnAppearing();
-        _list.ItemsSource = _data.Clientes.Select(c => $"{c.Nombre}\n{c.Correo} · {c.Telefono}").ToList();
-    }
-}
-=======
         BackgroundColor = Color.FromArgb("#F5F7FC");
 
         _viewModel = Application.Current!
@@ -61,7 +25,14 @@ public class ClientesPage : ContentPage
         _lista = new CollectionView
         {
             SelectionMode = SelectionMode.None,
-            Margin = new Thickness(20, 10)
+            Margin = new Thickness(20, 10),
+            EmptyView = new Label
+            {
+                Text = "No hay clientes registrados.",
+                HorizontalTextAlignment = TextAlignment.Center,
+                VerticalTextAlignment = TextAlignment.Center,
+                TextColor = Colors.Gray
+            }
         };
 
         _lista.SetBinding(
@@ -73,7 +44,8 @@ public class ClientesPage : ContentPage
             var nombre = new Label
             {
                 FontSize = 17,
-                FontAttributes = FontAttributes.Bold
+                FontAttributes = FontAttributes.Bold,
+                TextColor = Color.FromArgb("#1E293B")
             };
             nombre.SetBinding(Label.TextProperty, nameof(Cliente.Nombre));
 
@@ -91,56 +63,45 @@ public class ClientesPage : ContentPage
             };
             telefono.SetBinding(Label.TextProperty, nameof(Cliente.Telefono));
 
-            var editar = new Button
+            var eliminar = ListUi.BotonEliminarPequeno(OnEliminarClicked);
+
+            var textos = new VerticalStackLayout
             {
-                Text = "Editar",
-                BackgroundColor = Color.FromArgb("#087BF5"),
-                TextColor = Colors.White
+                Spacing = 4,
+                Children = { nombre, correo, telefono }
             };
 
-            editar.Clicked += async (sender, args) =>
+            var fila = new Grid
             {
-                if (((Button)sender).BindingContext is Cliente cliente)
+                ColumnSpacing = 8,
+                ColumnDefinitions =
                 {
-                    await Shell.Current.GoToAsync(
-                        $"ClienteFormPage?id={cliente.Id}");
+                    new ColumnDefinition(GridLength.Star),
+                    new ColumnDefinition(GridLength.Auto)
                 }
             };
 
-            var eliminar = new Button
-            {
-                Text = "Eliminar",
-                BackgroundColor = Color.FromArgb("#DC3545"),
-                TextColor = Colors.White
-            };
+            fila.Add(textos, 0, 0);
+            fila.Add(eliminar, 1, 0);
 
-            eliminar.Clicked += async (sender, args) =>
-            {
-                if (((Button)sender).BindingContext is Cliente cliente)
-                    await _viewModel.EliminarCommand.ExecuteAsync(cliente);
-            };
-
-            return new Border
+            var tarjeta = new Border
             {
                 Padding = 15,
                 Margin = new Thickness(0, 0, 0, 12),
                 BackgroundColor = Colors.White,
-                Content = new VerticalStackLayout
-                {
-                    Spacing = 6,
-                    Children =
+                Stroke = Color.FromArgb("#E5EAF2"),
+                StrokeShape =
+                    new Microsoft.Maui.Controls.Shapes.RoundRectangle
                     {
-                        nombre,
-                        correo,
-                        telefono,
-                        new HorizontalStackLayout
-                        {
-                            Spacing = 10,
-                            Children = { editar, eliminar }
-                        }
-                    }
-                }
+                        CornerRadius = 12
+                    },
+                Content = fila
             };
+
+            // Tocar la tarjeta abre el formulario en modo edición.
+            ListUi.TocarParaEditar(tarjeta, OnClienteTapped);
+
+            return tarjeta;
         });
 
         var nuevo = new Button
@@ -148,11 +109,13 @@ public class ClientesPage : ContentPage
             Text = "+ Nuevo cliente",
             Margin = new Thickness(20),
             BackgroundColor = Color.FromArgb("#087BF5"),
-            TextColor = Colors.White
+            TextColor = Colors.White,
+            CornerRadius = 12,
+            HeightRequest = 50
         };
 
         nuevo.Clicked += async (_, _) =>
-            await Shell.Current.GoToAsync("ClienteFormPage");
+            await Shell.Current.GoToAsync(nameof(ClienteFormPage));
 
         Content = new Grid
         {
@@ -169,6 +132,7 @@ public class ClientesPage : ContentPage
                     Text = "Clientes registrados",
                     FontSize = 26,
                     FontAttributes = FontAttributes.Bold,
+                    TextColor = Color.FromArgb("#101828"),
                     Margin = new Thickness(20, 20, 20, 10)
                 },
                 _lista,
@@ -184,7 +148,20 @@ public class ClientesPage : ContentPage
     {
         base.OnAppearing();
         await _viewModel.CargarCommand.ExecuteAsync(null);
+    }
 
+    private async void OnClienteTapped(object? sender, TappedEventArgs e)
+    {
+        if (sender is BindableObject { BindingContext: Cliente cliente })
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(ClienteFormPage)}?id={cliente.Id}");
+        }
+    }
+
+    private async void OnEliminarClicked(object? sender, EventArgs e)
+    {
+        if (sender is Button { BindingContext: Cliente cliente })
+            await _viewModel.EliminarCommand.ExecuteAsync(cliente);
     }
 }
->>>>>>> Stashed changes

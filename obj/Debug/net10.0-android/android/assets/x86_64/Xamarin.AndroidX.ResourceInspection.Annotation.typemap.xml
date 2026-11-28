@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.ResourceInspection.Annotation" mvid="b3d28744a8ea466f8fb5d74eb96a6202">
+<api type="debug" assembly-name="Xamarin.AndroidX.ResourceInspection.Annotation" mvid="61158d6b63d44f4aa93cbd018a6e59bd">
   <java-to-managed>
     <entry java-name="androidx/resourceinspection/annotation/AppCompatShadowedAttributes" managed-name="AndroidX.ResourceInspection.Annotation.IAppCompatShadowedAttributes, Xamarin.AndroidX.ResourceInspection.Annotation" skip-in-java-to-managed="True" managed-type-token-id="33554440" />
     <entry java-name="androidx/resourceinspection/annotation/AppCompatShadowedAttributes" managed-name="AndroidX.ResourceInspection.Annotation.IAppCompatShadowedAttributesInvoker, Xamarin.AndroidX.ResourceInspection.Annotation" managed-type-token-id="33554441" />

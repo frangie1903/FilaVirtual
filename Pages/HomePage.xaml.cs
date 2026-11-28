@@ -1,8 +1,5 @@
-<<<<<<< Updated upstream
-=======
 using FilaVirtual.ViewModels;
 
->>>>>>> Stashed changes
 namespace FilaVirtual.Pages;
 
 public partial class HomePage : ContentPage
@@ -27,19 +24,11 @@ public partial class HomePage : ContentPage
     }
 
     private async void OnMisTurnosClicked(object sender, EventArgs e)
-<<<<<<< Updated upstream
-        => await Shell.Current.GoToAsync("//AppMenu/TurnosPage");
-=======
         => await Shell.Current.GoToAsync("//ClienteMenu/TurnosPage");
->>>>>>> Stashed changes
 
     private async void OnEscanearQrClicked(object sender, EventArgs e)
         => await Shell.Current.GoToAsync("QrScannerPage");
 
     private async void OnNuevoTurnoClicked(object sender, EventArgs e)
-<<<<<<< Updated upstream
-        => await Shell.Current.GoToAsync("TurnoFormPage");
-=======
         => await Shell.Current.GoToAsync("//ClienteMenu/NuevoTicketPage");
->>>>>>> Stashed changes
 }

@@ -1,10 +1,6 @@
-<<<<<<< Updated upstream
-using FilaVirtual.Pages;
-=======
 using FilaVirtual.Models;
 using FilaVirtual.Pages;
 using FilaVirtual.Services;
->>>>>>> Stashed changes
 
 namespace FilaVirtual;
 
@@ -16,6 +12,7 @@ public partial class AppShell : Shell
     {
         "AdminMenu",
         "RegistroNegocioPage",
+        "QrSucursalPage",
         "NegocioFormPage",
         "ServicioFormPage",
         "ClienteFormPage",
@@ -37,17 +34,9 @@ public partial class AppShell : Shell
         Routing.RegisterRoute("ServicioFormPage", typeof(ServicioFormPage));
         Routing.RegisterRoute("ClienteFormPage", typeof(ClienteFormPage));
         Routing.RegisterRoute("QrScannerPage", typeof(QrScannerPage));
-<<<<<<< Updated upstream
-    }
-
-    public async Task MostrarAplicacionAsync()
-    {
-        AppMenu.IsVisible = true;
-        LogoutMenuItem.IsEnabled = true;
-        FlyoutBehavior = Microsoft.Maui.FlyoutBehavior.Flyout;
-        await GoToAsync("//AppMenu/HomePage");
-=======
+        Routing.RegisterRoute("QrSucursalPage", typeof(QrSucursalPage));
         Routing.RegisterRoute("RegistroNegocioPage", typeof(RegistroNegocioPage));
+        Routing.RegisterRoute("RegistroClientePage", typeof(RegistroClientePage));
     }
 
     private static readonly string[] RutasSoloNegocio = { "NegocioMenu" };
@@ -70,18 +59,10 @@ public partial class AppShell : Shell
             RolUsuario.Negocio => "//NegocioMenu/ColaPage",
             _ => "//ClienteMenu/HomePage"
         });
->>>>>>> Stashed changes
     }
 
     private async void OnCerrarSesionClicked(object sender, EventArgs e)
     {
-<<<<<<< Updated upstream
-        AppMenu.IsVisible = false;
-        LogoutMenuItem.IsEnabled = false;
-        FlyoutBehavior = Microsoft.Maui.FlyoutBehavior.Disabled;
-        await GoToAsync("//LoginRoot/LoginPage");
-    }
-=======
         _sesion.Cerrar();
 
         AdminMenu.IsVisible = false;
@@ -117,5 +98,4 @@ public partial class AppShell : Shell
             args.Cancel();
         }
     }
->>>>>>> Stashed changes
 }

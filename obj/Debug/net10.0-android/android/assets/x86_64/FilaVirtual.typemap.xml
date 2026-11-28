@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="FilaVirtual" mvid="a370c9311ade47e492ed446c0c026bd6">
+<api type="debug" assembly-name="FilaVirtual" mvid="abeafa464f1f42608e48c9ee63bcfa1d">
   <java-to-managed>
     <entry java-name="crc646c5874c74fa82334/MainActivity" managed-name="FilaVirtual.MainActivity, FilaVirtual" managed-type-token-id="33554445" />
     <entry java-name="crc646c5874c74fa82334/MainApplication" managed-name="FilaVirtual.MainApplication, FilaVirtual" managed-type-token-id="33554446" />

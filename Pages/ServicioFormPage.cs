@@ -1,31 +1,3 @@
-<<<<<<< Updated upstream
-using FilaVirtual.Models;
-using FilaVirtual.Services;
-using Microsoft.Extensions.DependencyInjection;
-
-namespace FilaVirtual.Pages;
-
-public class ServicioFormPage : ContentPage
-{
-    public ServicioFormPage()
-    {
-        Title = "Nuevo servicio";
-        BackgroundColor = Color.FromArgb("#F5F7FC");
-        var nombre = NegocioFormPage.Field("Nombre del servicio", "Consulta general");
-        var descripcion = NegocioFormPage.Field("Descripción", "Describe el servicio");
-        var duracion = new Entry { Placeholder = "Duración estimada en minutos", Keyboard = Keyboard.Numeric, BackgroundColor = Colors.White, TextColor = Color.FromArgb("#1E293B"), HeightRequest = 48 };
-        var save = NegocioFormPage.SaveButton();
-        save.Clicked += async (_, _) =>
-        {
-            if (string.IsNullOrWhiteSpace(nombre.Text) || string.IsNullOrWhiteSpace(descripcion.Text) || !int.TryParse(duracion.Text, out var minutos) || minutos <= 0)
-            { await DisplayAlert("Datos inválidos", "Completa los campos y escribe una duración mayor que cero.", "Aceptar"); return; }
-            var data = Application.Current!.Handler!.MauiContext!.Services.GetRequiredService<MemoryDataService>();
-            data.AddServicio(new Servicio { Nombre = nombre.Text.Trim(), Descripcion = descripcion.Text.Trim(), DuracionMinutos = minutos });
-            await DisplayAlert("Guardado", "El servicio se guardó en memoria.", "Aceptar");
-            await Shell.Current.GoToAsync("//AppMenu/ServiciosPage");
-        };
-        Content = NegocioFormPage.FormLayout("Nuevo servicio", "Define un servicio que ofrece el negocio", nombre, descripcion, duracion, save);
-=======
 
 using FilaVirtual.ViewModels;
 
@@ -41,6 +13,10 @@ public class ServicioFormPage : ContentPage, IQueryAttributable
         BindingContext = viewModel;
 
         BackgroundColor = Color.FromArgb("#F5F7FC");
+
+        // Título de la pantalla: "Nuevo ..." o "Editar ..." según el modo.
+        // 'this.' es obligatorio: la sobrecarga con texto es un método de extensión.
+        this.SetBinding(TitleProperty, nameof(ServicioViewModel.TituloFormulario));
 
         var formulario = new VerticalStackLayout
         {
@@ -86,6 +62,27 @@ public class ServicioFormPage : ContentPage, IQueryAttributable
             FormUi.CrearBoton(
                 nameof(viewModel.GuardarCommand)));
 
+        // Solo visible en modo edición; pide confirmación y vuelve a la lista.
+        var eliminar = new Button
+        {
+            Text = "Eliminar",
+            BackgroundColor = Color.FromArgb("#FEE4E2"),
+            TextColor = Color.FromArgb("#B42318"),
+            FontAttributes = FontAttributes.Bold,
+            CornerRadius = 12,
+            HeightRequest = 48
+        };
+
+        eliminar.SetBinding(
+            VisualElement.IsVisibleProperty,
+            nameof(ServicioViewModel.EstaEditando));
+
+        eliminar.SetBinding(
+            Button.CommandProperty,
+            nameof(ServicioViewModel.EliminarActualCommand));
+
+        formulario.Children.Add(eliminar);
+
         var cancelar = new Button
         {
             Text = "Cancelar",
@@ -122,6 +119,5 @@ public class ServicioFormPage : ContentPage, IQueryAttributable
     {
         _viewModel.LimpiarFormularioCommand.Execute(null);
         await Shell.Current.GoToAsync("..");
->>>>>>> Stashed changes
     }
 }

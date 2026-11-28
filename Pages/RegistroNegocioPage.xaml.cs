@@ -48,6 +48,12 @@ public partial class RegistroNegocioPage : ContentPage, IQueryAttributable
             _viewModel.QuitarSucursalCommand.Execute(sucursal);
     }
 
+    private async void OnVerQrClicked(object? sender, EventArgs e)
+    {
+        if (sender is Button { BindingContext: SucursalEditable { Id: > 0 } sucursal })
+            await Shell.Current.GoToAsync($"QrSucursalPage?id={sucursal.Id}");
+    }
+
     private async void OnCancelarClicked(object? sender, EventArgs e)
         => await Shell.Current.GoToAsync("..");
 }

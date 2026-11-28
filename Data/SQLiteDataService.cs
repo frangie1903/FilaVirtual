@@ -87,6 +87,30 @@ public class SQLiteDataService
         await _database.RunInTransactionAsync(accion);
     }
 
+    // Borra el negocio Y todo lo que cuelga de él (sucursales, servicios asignados
+    // y accesos de operador) en una sola transacción. Se niega si hay tickets activos.
+    public async Task EliminarNegocioCompletoAsync(int negocioId)
+    {
+        await EjecutarEnTransaccionAsync(db =>
+        {
+            int activos = db.Table<Turno>().Count(t =>
+                t.NegocioId == negocioId &&
+                (t.Estado == EstadoTurno.EnEspera || t.Estado == EstadoTurno.Atendiendo));
+
+            if (activos > 0)
+            {
+                throw new InvalidOperationException(
+                    $"No se puede eliminar: el negocio tiene {activos} ticket(s) activos.");
+            }
+
+            db.Execute("DELETE FROM Usuario WHERE NegocioId = ? AND Rol = ?",
+                negocioId, (int)RolUsuario.Negocio);
+            db.Execute("DELETE FROM NegocioServicio WHERE NegocioId = ?", negocioId);
+            db.Execute("DELETE FROM Sucursal WHERE NegocioId = ?", negocioId);
+            db.Delete<Negocio>(negocioId);
+        });
+    }
+
     public async Task<T?> ObtenerPorIdAsync<T>(int id)
         where T : new()
     {

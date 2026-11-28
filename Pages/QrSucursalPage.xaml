@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FilaVirtual.Pages.QrSucursalPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Código QR de la sucursal"
+    BackgroundColor="#F5F7FC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="12">
+
+            <Label x:Name="NegocioLabel" FontSize="24" FontAttributes="Bold" TextColor="#101828" />
+            <Label x:Name="SucursalLabel" FontSize="14" TextColor="#667085" />
+
+            <Border
+                Padding="16"
+                BackgroundColor="White"
+                Stroke="#E5EAF2"
+                HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16" />
+                </Border.StrokeShape>
+
+                <Image
+                    x:Name="QrImagen"
+                    WidthRequest="280"
+                    HeightRequest="280"
+                    Aspect="AspectFit" />
+            </Border>
+
+            <Label
+                Text="Imprime este código y colócalo en la sucursal. Al escanearlo, el cliente genera su ticket; si el negocio aún no existe en su teléfono, se crea automáticamente."
+                FontSize="12"
+                TextColor="#667085" />
+
+            <Label x:Name="ErrorLabel" FontSize="12" TextColor="Red" />
+
+            <Button
+                Text="Copiar contenido del QR"
+                BackgroundColor="#E0EDFF"
+                TextColor="#087BF5"
+                CornerRadius="12"
+                HeightRequest="46"
+                Clicked="OnCopiarClicked" />
+
+            <Button
+                Text="Volver"
+                BackgroundColor="#E5E7EB"
+                TextColor="#344054"
+                CornerRadius="12"
+                HeightRequest="46"
+                Clicked="OnVolverClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

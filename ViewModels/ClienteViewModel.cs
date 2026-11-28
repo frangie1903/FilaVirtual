@@ -43,6 +43,15 @@ public partial class ClienteViewModel : BaseViewModel
 
     public bool EstaEditando => Id > 0;
 
+    public bool EsNuevo => !EstaEditando;
+
+    // Solo se pide al CREAR: es la contraseña de la cuenta con la que iniciará sesión.
+    [ObservableProperty]
+    private string contrasena = string.Empty;
+
+    [ObservableProperty]
+    private string contrasenaError = string.Empty;
+
     public string TituloFormulario =>
         EstaEditando
             ? "Editar cliente"
@@ -68,6 +77,7 @@ public partial class ClienteViewModel : BaseViewModel
     partial void OnIdChanged(int value)
     {
         OnPropertyChanged(nameof(EstaEditando));
+        OnPropertyChanged(nameof(EsNuevo));
         OnPropertyChanged(nameof(TituloFormulario));
     }
 
@@ -142,28 +152,83 @@ public partial class ClienteViewModel : BaseViewModel
             return;
         }
 
+        if (EsNuevo && Contrasena.Length < 6)
+        {
+            ContrasenaError = "La contraseña debe tener al menos 6 caracteres.";
+            return;
+        }
+
+        ContrasenaError = string.Empty;
+
         try
         {
             await _data.InitializeAsync();
 
-            var cliente = new Cliente
-            {
-                Id = Id,
-                Nombre = Nombre.Trim(),
-                Correo = Correo.Trim().ToLowerInvariant(),
-                Telefono = Telefono.Trim()
-            };
+            string nombreN = Nombre.Trim();
+            string correoN = Correo.Trim().ToLowerInvariant();
+            string telefonoN = Telefono.Trim();
+            int clienteId = Id;
 
             if (EstaEditando)
             {
-                await _data.ActualizarAsync(cliente);
+                await _data.EjecutarEnTransaccionAsync(db =>
+                {
+                    // Se parte del registro guardado para no perder UsuarioId
+                    // (el vínculo con la cuenta con la que inicia sesión).
+                    var existente = db.Find<Cliente>(clienteId)
+                        ?? throw new InvalidOperationException("No se encontró el cliente.");
+
+                    existente.Nombre = nombreN;
+                    existente.Correo = correoN;
+                    existente.Telefono = telefonoN;
+                    db.Update(existente);
+
+                    // El correo es también el usuario de acceso: se mantiene sincronizado.
+                    if (existente.UsuarioId > 0)
+                    {
+                        var cuenta = db.Find<Usuario>(existente.UsuarioId);
+
+                        if (cuenta is not null)
+                        {
+                            var otro = db.Table<Usuario>().FirstOrDefault(u => u.Correo == correoN);
+
+                            if (otro is not null && otro.Id != cuenta.Id)
+                                throw new InvalidOperationException("Ese correo ya está en uso por otra cuenta.");
+
+                            cuenta.Correo = correoN;
+                            cuenta.Nombre = nombreN;
+                            db.Update(cuenta);
+                        }
+                    }
+                });
 
                 await _dialog.MostrarExitoAsync(
                     "El cliente fue actualizado correctamente.");
             }
             else
             {
-                await _data.InsertarAsync(cliente);
+                // Alta desde el admin: se crea también la cuenta (con contraseña)
+                // para que el cliente pueda iniciar sesión.
+                string pass = Contrasena;
+
+                await _data.EjecutarEnTransaccionAsync(db =>
+                {
+                    if (db.Table<Usuario>().FirstOrDefault(u => u.Correo == correoN) is not null)
+                        throw new InvalidOperationException("Ya existe una cuenta con ese correo.");
+
+                    var cuenta = AuthService.CrearUsuario(
+                        nombreN, correoN, pass, RolUsuario.Cliente);
+
+                    db.Insert(cuenta);
+
+                    db.Insert(new Cliente
+                    {
+                        UsuarioId = cuenta.Id,
+                        Nombre = nombreN,
+                        Correo = correoN,
+                        Telefono = telefonoN
+                    });
+                });
 
                 await _dialog.MostrarExitoAsync(
                     "El cliente fue registrado correctamente.");
@@ -172,6 +237,11 @@ public partial class ClienteViewModel : BaseViewModel
             Limpiar();
 
             await Shell.Current.GoToAsync("..");
+        }
+        catch (InvalidOperationException ex)
+        {
+            await Shell.Current.DisplayAlert(
+                "No se pudo guardar", ex.Message, "Aceptar");
         }
         catch (Exception ex)
         {
@@ -191,7 +261,7 @@ public partial class ClienteViewModel : BaseViewModel
         bool confirmar =
             await Shell.Current.DisplayAlert(
                 "Eliminar cliente",
-                $"¿Deseas eliminar a {cliente.Nombre}?",
+                $"¿Deseas eliminar a {cliente.Nombre}? También se eliminará su cuenta de acceso.",
                 "Eliminar",
                 "Cancelar");
 
@@ -200,8 +270,17 @@ public partial class ClienteViewModel : BaseViewModel
 
         try
         {
-            await _data.InitializeAsync();
-            await _data.EliminarAsync(cliente);
+            int clienteId = cliente.Id;
+            int usuarioId = cliente.UsuarioId;
+
+            await _data.EjecutarEnTransaccionAsync(db =>
+            {
+                // Sin su cuenta, la persona ya no puede iniciar sesión.
+                if (usuarioId > 0)
+                    db.Delete<Usuario>(usuarioId);
+
+                db.Delete<Cliente>(clienteId);
+            });
 
             Clientes.Remove(cliente);
 
@@ -224,7 +303,31 @@ public partial class ClienteViewModel : BaseViewModel
         Nombre = string.Empty;
         Correo = string.Empty;
         Telefono = string.Empty;
+        Contrasena = string.Empty;
+        ContrasenaError = string.Empty;
 
         ClearErrors();
+    }
+
+    // Botón "Eliminar" del formulario (solo en modo edición).
+    [RelayCommand]
+    private async Task EliminarActualAsync()
+    {
+        if (!EstaEditando)
+            return;
+
+        int clienteId = Id;
+        var actual = await _data.ObtenerPorIdAsync<Cliente>(clienteId);
+
+        if (actual is null)
+            return;
+
+        await EliminarAsync(actual);
+
+        if (await _data.ObtenerPorIdAsync<Cliente>(clienteId) is null)
+        {
+            Limpiar();
+            await Shell.Current.GoToAsync("..");
+        }
     }
 }

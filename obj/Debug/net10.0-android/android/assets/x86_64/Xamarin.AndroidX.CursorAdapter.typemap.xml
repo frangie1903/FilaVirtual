@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.CursorAdapter" mvid="5a9b341eb9974665a79f0e15afb4bace">
+<api type="debug" assembly-name="Xamarin.AndroidX.CursorAdapter" mvid="5c614e9ac1bd4709beb376c98a4057fb">
   <java-to-managed>
     <entry java-name="androidx/cursoradapter/widget/CursorAdapter" managed-name="AndroidX.CursorAdapter.Widget.CursorAdapter, Xamarin.AndroidX.CursorAdapter" managed-type-token-id="33554449" />
     <entry java-name="androidx/cursoradapter/widget/CursorAdapter" managed-name="AndroidX.CursorAdapter.Widget.CursorAdapterInvoker, Xamarin.AndroidX.CursorAdapter" managed-type-token-id="33554450" />

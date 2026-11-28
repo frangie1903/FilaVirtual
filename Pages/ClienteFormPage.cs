@@ -1,36 +1,3 @@
-<<<<<<< Updated upstream
-using FilaVirtual.Models;
-using FilaVirtual.Services;
-using Microsoft.Extensions.DependencyInjection;
-
-namespace FilaVirtual.Pages;
-
-public class ClienteFormPage : ContentPage
-{
-    public ClienteFormPage()
-    {
-        Title = "Nuevo cliente";
-        BackgroundColor = Color.FromArgb("#F5F7FC");
-        var nombre = NegocioFormPage.Field("Nombre completo", "Nombre del cliente");
-        var correo = NegocioFormPage.Field("Correo electrónico", "cliente@correo.com");
-        correo.Keyboard = Keyboard.Email;
-        var telefono = NegocioFormPage.Field("Teléfono", "809-555-0100");
-        var save = NegocioFormPage.SaveButton();
-        save.Clicked += async (_, _) =>
-        {
-            if (string.IsNullOrWhiteSpace(nombre.Text) || string.IsNullOrWhiteSpace(correo.Text) || string.IsNullOrWhiteSpace(telefono.Text))
-            { await DisplayAlert("Campos obligatorios", "Completa nombre, correo y teléfono.", "Aceptar"); return; }
-            if (!correo.Text.Contains('@'))
-            { await DisplayAlert("Correo inválido", "Escribe un correo electrónico válido.", "Aceptar"); return; }
-            var data = Application.Current!.Handler!.MauiContext!.Services.GetRequiredService<MemoryDataService>();
-            data.AddCliente(new Cliente { Nombre = nombre.Text.Trim(), Correo = correo.Text.Trim(), Telefono = telefono.Text.Trim() });
-            await DisplayAlert("Guardado", "El cliente se guardó en memoria.", "Aceptar");
-            await Shell.Current.GoToAsync("//AppMenu/ClientesPage");
-        };
-        Content = NegocioFormPage.FormLayout("Nuevo cliente", "Registra los datos del cliente", nombre, correo, telefono, save);
-    }
-}
-=======
 using FilaVirtual.ViewModels;
 
 namespace FilaVirtual.Pages;
@@ -46,7 +13,9 @@ public class ClienteFormPage :
         _viewModel = viewModel;
         BindingContext = viewModel;
 
-        Title = "Cliente";
+        // Título de la pantalla: "Nuevo cliente" o "Editar cliente" según el modo.
+        // 'this.' es obligatorio: la sobrecarga con texto es un método de extensión.
+        this.SetBinding(TitleProperty, nameof(ClienteViewModel.TituloFormulario));
         BackgroundColor = Color.FromArgb("#F5F7FC");
 
         var titulo = new Label
@@ -146,6 +115,62 @@ public class ClienteFormPage :
             Label.TextProperty,
             nameof(ClienteViewModel.TelefonoError));
 
+        // Contraseña: solo al CREAR (es la de la cuenta con la que iniciará sesión).
+        var contrasenaLabel = new Label
+        {
+            Text = "Contraseña",
+            FontSize = 14,
+            FontAttributes = FontAttributes.Bold,
+            TextColor = Color.FromArgb("#344054")
+        };
+
+        var contrasenaEntry = new Entry
+        {
+            Placeholder = "Mínimo 6 caracteres",
+            IsPassword = true,
+            BackgroundColor = Colors.White
+        };
+
+        contrasenaEntry.SetBinding(
+            Entry.TextProperty,
+            nameof(ClienteViewModel.Contrasena));
+
+        var contrasenaError = new Label
+        {
+            FontSize = 12,
+            TextColor = Colors.Red
+        };
+
+        contrasenaError.SetBinding(
+            Label.TextProperty,
+            nameof(ClienteViewModel.ContrasenaError));
+
+        contrasenaLabel.SetBinding(
+            VisualElement.IsVisibleProperty, nameof(ClienteViewModel.EsNuevo));
+        contrasenaEntry.SetBinding(
+            VisualElement.IsVisibleProperty, nameof(ClienteViewModel.EsNuevo));
+        contrasenaError.SetBinding(
+            VisualElement.IsVisibleProperty, nameof(ClienteViewModel.EsNuevo));
+
+        var eliminarButton = new Button
+        {
+            Text = "Eliminar",
+            BackgroundColor = Color.FromArgb("#FEE4E2"),
+            TextColor = Color.FromArgb("#B42318"),
+            FontAttributes = FontAttributes.Bold,
+            CornerRadius = 12,
+            HeightRequest = 50
+        };
+
+        // Solo visible en modo edición; pide confirmación y vuelve a la lista.
+        eliminarButton.SetBinding(
+            VisualElement.IsVisibleProperty,
+            nameof(ClienteViewModel.EstaEditando));
+
+        eliminarButton.SetBinding(
+            Button.CommandProperty,
+            nameof(ClienteViewModel.EliminarActualCommand));
+
         var guardarButton = new Button
         {
             Text = "Guardar",
@@ -193,7 +218,12 @@ public class ClienteFormPage :
                     telefonoEntry,
                     telefonoError,
 
+                    contrasenaLabel,
+                    contrasenaEntry,
+                    contrasenaError,
+
                     guardarButton,
+                    eliminarButton,
                     cancelarButton
                 }
             }
@@ -221,4 +251,3 @@ public class ClienteFormPage :
         await Shell.Current.GoToAsync("..");
     }
 }
->>>>>>> Stashed changes

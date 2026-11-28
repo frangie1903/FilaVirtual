@@ -33,6 +33,9 @@ public partial class SucursalEditable : ObservableObject
     // 0 = sucursal nueva; > 0 = ya existe en la base de datos.
     public int Id { get; set; }
 
+    // Solo una sucursal ya guardada tiene QR que mostrar.
+    public bool EsExistente => Id > 0;
+
     [ObservableProperty] private string nombre = string.Empty;
     [ObservableProperty] private string localidad = string.Empty;
     [ObservableProperty] private string prefijo = "A";
@@ -273,6 +276,43 @@ public partial class RegistroNegocioViewModel : BaseViewModel
     {
         if (sucursal is not null)
             Sucursales.Remove(sucursal);
+    }
+
+    // Botón "Eliminar" (solo en modo edición): pide confirmación y borra el negocio
+    // con sus sucursales, servicios asignados y accesos.
+    [RelayCommand]
+    private async Task EliminarAsync()
+    {
+        if (!EstaEditando)
+            return;
+
+        bool confirmar = await Shell.Current.DisplayAlert(
+            "Eliminar negocio",
+            $"¿Deseas eliminar el negocio {Nombre}? También se eliminarán sus sucursales, servicios asignados y accesos.",
+            "Eliminar",
+            "Cancelar");
+
+        if (!confirmar)
+            return;
+
+        try
+        {
+            await _data.EliminarNegocioCompletoAsync(Id);
+
+            await _dialog.MostrarExitoAsync("El negocio fue eliminado correctamente.");
+
+            LimpiarFormulario();
+            await Shell.Current.GoToAsync("..");
+        }
+        catch (InvalidOperationException ex)
+        {
+            await Shell.Current.DisplayAlert("No se pudo eliminar", ex.Message, "Aceptar");
+        }
+        catch (Exception ex)
+        {
+            await Shell.Current.DisplayAlert(
+                "Error", $"No se pudo eliminar el negocio: {ex.Message}", "Aceptar");
+        }
     }
 
     [RelayCommand]

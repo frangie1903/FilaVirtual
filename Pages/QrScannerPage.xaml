@@ -4,22 +4,19 @@
     x:Class="FilaVirtual.Pages.QrScannerPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:scanner="clr-namespace:BarcodeScanning;assembly=BarcodeScanning.Native.Maui"
     Title="Escanear QR"
     BackgroundColor="#F7F9FD"
     Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*,Auto">
 
-        <!-- ===================================== -->
         <!-- ENCABEZADO -->
-        <!-- ===================================== -->
-
         <Grid
             Grid.Row="0"
             Padding="20,24,20,12"
             ColumnDefinitions="40,*">
 
-            <!-- VOLVER -->
             <Border
                 Grid.Column="0"
                 WidthRequest="36"
@@ -29,8 +26,7 @@
                 VerticalOptions="Center">
 
                 <Border.GestureRecognizers>
-                    <TapGestureRecognizer
-                        Tapped="OnCancelarClicked"/>
+                    <TapGestureRecognizer Tapped="OnCancelarClicked"/>
                 </Border.GestureRecognizers>
 
                 <Label
@@ -39,11 +35,8 @@
                     TextColor="#344054"
                     HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"/>
-
             </Border>
 
-
-            <!-- TÍTULO -->
             <VerticalStackLayout
                 Grid.Column="1"
                 Spacing="1"
@@ -59,154 +52,135 @@
                     Text="Escanea el código del establecimiento"
                     FontSize="11"
                     TextColor="#667085"/>
-
             </VerticalStackLayout>
-
         </Grid>
 
-
-        <!-- ===================================== -->
         <!-- CONTENIDO -->
-        <!-- ===================================== -->
+        <Grid Grid.Row="1" Padding="20,10">
 
-        <ScrollView Grid.Row="1">
-
+            <!-- ESCANEANDO: cámara real -->
             <VerticalStackLayout
-                Padding="20,15,20,20"
-                Spacing="0">
+                IsVisible="{Binding Escaneando}"
+                Spacing="18"
+                VerticalOptions="Center"
+                HorizontalOptions="Center">
 
+                <Border
+                    WidthRequest="300"
+                    HeightRequest="300"
+                    BackgroundColor="Black"
+                    Stroke="#087BF5"
+                    StrokeThickness="3">
 
-                <!-- TÍTULO PRINCIPAL -->
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="22"/>
+                    </Border.StrokeShape>
+
+                    <scanner:CameraView
+                        x:Name="Camara"
+                        CameraEnabled="False"
+                        VibrationOnDetected="True"
+                        TapToFocusEnabled="True"
+                        ViewfinderMode="True"
+                        OnDetectionFinished="Camara_OnDetectionFinished"/>
+                </Border>
+
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="7">
+                    <Label
+                        Text="▣"
+                        FontSize="15"
+                        TextColor="#087BF5"
+                        VerticalOptions="Center"/>
+                    <Label
+                        Text="Coloca el código QR dentro del recuadro"
+                        FontSize="13"
+                        TextColor="#667085"
+                        VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <!-- Mensaje si el QR no es válido -->
                 <Label
-                    Text="Escanear código QR"
-                    FontSize="25"
-                    FontAttributes="Bold"
-                    TextColor="#101828"/>
-
-                <Label
-                    Text="Apunta la cámara al código del establecimiento"
-                    FontSize="14"
-                    TextColor="#667085"
-                    Margin="0,4,0,0"/>
-
-
-                <!-- ===================================== -->
-                <!-- ÁREA CENTRAL DEL ESCÁNER -->
-                <!-- ===================================== -->
-
-                <VerticalStackLayout
-                    Margin="0,70,0,0"
-                    Spacing="24"
-                    HorizontalOptions="Center">
-
-
-                    <!-- RECUADRO -->
-                    <Border
-                        WidthRequest="275"
-                        HeightRequest="275"
-                        BackgroundColor="White"
-                        Stroke="#087BF5"
-                        StrokeThickness="3">
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="22"/>
-                        </Border.StrokeShape>
-
-
-                        <Grid>
-
-                            <!-- ÁREA QR -->
-                            <VerticalStackLayout
-                                VerticalOptions="Center"
-                                HorizontalOptions="Center"
-                                Spacing="0">
-
-                                <!-- SIMULACIÓN QR -->
-                                <Label
-                                    Text="▦"
-                                    FontSize="110"
-                                    FontAttributes="Bold"
-                                    TextColor="#087BF5"
-                                    HorizontalTextAlignment="Center"/>
-
-                            </VerticalStackLayout>
-
-
-                            <!-- LÍNEA DE ESCANEO -->
-                            <BoxView
-                                HeightRequest="2"
-                                BackgroundColor="#087BF5"
-                                VerticalOptions="Center"
-                                HorizontalOptions="Fill"/>
-
-                        </Grid>
-
-                    </Border>
-
-
-                    <!-- INSTRUCCIÓN -->
-                    <HorizontalStackLayout
-                        HorizontalOptions="Center"
-                        Spacing="7">
-
-                        <Label
-                            Text="▣"
-                            FontSize="15"
-                            TextColor="#087BF5"
-                            VerticalOptions="Center"/>
-
-                        <Label
-                            Text="Coloca el código QR dentro del recuadro"
-                            FontSize="13"
-                            TextColor="#667085"
-                            VerticalOptions="Center"/>
-
-                    </HorizontalStackLayout>
-
-
-                    <!-- MENSAJE DE AYUDA -->
-                    <Border
-                        Margin="0,20,0,0"
-                        Padding="14,12"
-                        BackgroundColor="#EAF3FF"
-                        StrokeThickness="0"
-                        WidthRequest="310">
-
-                        <Border.StrokeShape>
-                            <RoundRectangle CornerRadius="10"/>
-                        </Border.StrokeShape>
-
-                        <Grid ColumnDefinitions="25,*">
-
-                            <Label
-                                Grid.Column="0"
-                                Text="ⓘ"
-                                FontSize="16"
-                                TextColor="#087BF5"
-                                VerticalOptions="Start"/>
-
-                            <Label
-                                Grid.Column="1"
-                                Text="Mantén el código dentro del recuadro para facilitar su lectura."
-                                FontSize="11"
-                                TextColor="#475467"
-                                LineBreakMode="WordWrap"/>
-
-                        </Grid>
-
-                    </Border>
-
-                </VerticalStackLayout>
-
+                    Text="{Binding Aviso}"
+                    FontSize="12"
+                    TextColor="#B42318"
+                    HorizontalTextAlignment="Center"
+                    MaximumWidthRequest="300"/>
             </VerticalStackLayout>
 
-        </ScrollView>
+            <!-- CONFIRMAR: negocio detectado -->
+            <ScrollView IsVisible="{Binding Confirmando}">
+                <VerticalStackLayout Spacing="8" Padding="0,10">
 
+                    <Label
+                        Text="Negocio detectado"
+                        FontSize="12"
+                        TextColor="#667085"/>
 
-        <!-- ===================================== -->
+                    <Border Padding="18" BackgroundColor="White" Stroke="#E5EAF2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="14"/>
+                        </Border.StrokeShape>
+
+                        <VerticalStackLayout Spacing="4">
+                            <Label
+                                Text="{Binding NegocioTexto}"
+                                FontSize="22"
+                                FontAttributes="Bold"
+                                TextColor="#101828"/>
+                            <Label
+                                Text="{Binding SucursalTexto}"
+                                FontSize="14"
+                                TextColor="#475467"/>
+                            <Label
+                                Text="{Binding HorarioTexto}"
+                                FontSize="12"
+                                TextColor="#667085"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Label
+                        Text="{Binding AvisoNuevo}"
+                        IsVisible="{Binding HayAvisoNuevo}"
+                        FontSize="12"
+                        TextColor="#15803D"/>
+
+                    <Label
+                        Text="Tipo de diligencia"
+                        FontSize="12"
+                        FontAttributes="Bold"
+                        TextColor="#1D2939"
+                        Margin="0,10,0,0"/>
+
+                    <Picker
+                        Title="Selecciona la diligencia"
+                        BackgroundColor="White"
+                        TextColor="#101828"
+                        ItemsSource="{Binding Servicios}"
+                        ItemDisplayBinding="{Binding Nombre}"
+                        SelectedItem="{Binding ServicioSeleccionado}"/>
+
+                    <Button
+                        Text="Generar ticket"
+                        BackgroundColor="#087BF5"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="12"
+                        HeightRequest="50"
+                        Margin="0,12,0,0"
+                        Command="{Binding GenerarTicketCommand}"/>
+
+                    <Button
+                        Text="Escanear otro código"
+                        BackgroundColor="#E0EDFF"
+                        TextColor="#087BF5"
+                        CornerRadius="12"
+                        HeightRequest="46"
+                        Clicked="OnEscanearOtroClicked"/>
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
         <!-- CANCELAR -->
-        <!-- ===================================== -->
-
         <Grid
             Grid.Row="2"
             Padding="20,10,20,22"
@@ -223,9 +197,7 @@
                 FontSize="14"
                 FontAttributes="Bold"
                 Clicked="OnCancelarClicked"/>
-
         </Grid>
 
     </Grid>
-
 </ContentPage>

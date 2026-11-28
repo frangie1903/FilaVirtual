@@ -111,6 +111,15 @@
                                        Placeholder="Contraseña (mínimo 6)" />
 
                                 <Button
+                                    Text="Ver código QR de esta sucursal"
+                                    IsVisible="{Binding EsExistente}"
+                                    BackgroundColor="#E0EDFF"
+                                    TextColor="#087BF5"
+                                    CornerRadius="10"
+                                    Margin="0,6,0,0"
+                                    Clicked="OnVerQrClicked" />
+
+                                <Button
                                     Text="Quitar sucursal"
                                     BackgroundColor="#FEE4E2"
                                     TextColor="#B42318"
@@ -158,6 +167,17 @@
                 HeightRequest="50"
                 Margin="0,16,0,0"
                 Command="{Binding GuardarCommand}" />
+
+            <!-- Solo en modo edición -->
+            <Button
+                Text="Eliminar negocio"
+                IsVisible="{Binding EstaEditando}"
+                BackgroundColor="#FEE4E2"
+                TextColor="#B42318"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="48"
+                Command="{Binding EliminarCommand}" />
 
             <Button
                 Text="Cancelar"

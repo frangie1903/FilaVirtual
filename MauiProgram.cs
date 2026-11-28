@@ -1,11 +1,8 @@
-<<<<<<< Updated upstream
-using FilaVirtual.Services;
-=======
+using BarcodeScanning;
 using FilaVirtual.Data;
 using FilaVirtual.Pages;
 using FilaVirtual.Services;
 using FilaVirtual.ViewModels;
->>>>>>> Stashed changes
 using Microsoft.Extensions.Logging;
 
 namespace FilaVirtual;
@@ -15,19 +12,12 @@ public static class MauiProgram
     public static MauiApp CreateMauiApp()
     {
         var builder = MauiApp.CreateBuilder();
-<<<<<<< Updated upstream
-=======
 
->>>>>>> Stashed changes
         builder
             .UseMauiApp<App>()
+            .UseBarcodeScanning()
             .ConfigureFonts(fonts =>
             {
-<<<<<<< Updated upstream
-                fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-            });
-=======
                 fonts.AddFont(
                     "OpenSans-Regular.ttf",
                     "OpenSansRegular");
@@ -45,6 +35,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<ISesionService, SesionService>();
         builder.Services.AddSingleton<AuthService>();
         builder.Services.AddSingleton<TicketService>();
+        builder.Services.AddSingleton<QrTicketService>();
 
         // SERVICIO DE ALERTAS
         builder.Services.AddSingleton<
@@ -58,7 +49,9 @@ public static class MauiProgram
         builder.Services.AddTransient<RegistroNegocioViewModel>();
         builder.Services.AddTransient<NuevoTicketViewModel>();
         builder.Services.AddTransient<HomeViewModel>();
+        builder.Services.AddTransient<RegistroClienteViewModel>();
         builder.Services.AddTransient<ColaNegocioViewModel>();
+        builder.Services.AddTransient<QrScannerViewModel>();
         builder.Services.AddSingleton<TurnoViewModel>();
 
         // PÁGINAS DE LISTADOS
@@ -74,6 +67,7 @@ public static class MauiProgram
         builder.Services.AddTransient<TurnoFormPage>();
         builder.Services.AddTransient<RegistroNegocioPage>();
         builder.Services.AddTransient<NuevoTicketPage>();
+        builder.Services.AddTransient<RegistroClientePage>();
         builder.Services.AddTransient<ColaNegocioPage>();
 
         // SHELL (recibe ISesionService)
@@ -83,16 +77,12 @@ public static class MauiProgram
         builder.Services.AddTransient<HomePage>();
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<QrScannerPage>();
->>>>>>> Stashed changes
+        builder.Services.AddTransient<QrSucursalPage>();
 
-        builder.Services.AddSingleton<MemoryDataService>();
 #if DEBUG
         builder.Logging.AddDebug();
 #endif
-<<<<<<< Updated upstream
-=======
 
->>>>>>> Stashed changes
         return builder.Build();
     }
 }

@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.AppCompat.AppCompatResources" mvid="aaebdb570d9141528693049d533a60bc">
+<api type="debug" assembly-name="Xamarin.AndroidX.AppCompat.AppCompatResources" mvid="b3ccf4cf48274d73b09d62930c11a9e4">
   <java-to-managed>
     <entry java-name="androidx/appcompat/widget/DrawableUtils" managed-name="AndroidX.AppCompat.Widget.DrawableUtils, Xamarin.AndroidX.AppCompat.AppCompatResources" managed-type-token-id="33554461" />
     <entry java-name="androidx/appcompat/widget/ResourceManagerInternal" managed-name="AndroidX.AppCompat.Widget.ResourceManagerInternal, Xamarin.AndroidX.AppCompat.AppCompatResources" managed-type-token-id="33554462" />

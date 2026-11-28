@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Fragment" mvid="ff3857d18b724333aff29383a137bdf3">
+<api type="debug" assembly-name="Xamarin.AndroidX.Fragment" mvid="6493800159e942e69e39bf94ced109c6">
   <java-to-managed>
     <entry java-name="androidx/fragment/app/FragmentActivity" managed-name="AndroidX.Fragment.App.FragmentActivity, Xamarin.AndroidX.Fragment" managed-type-token-id="33554477" />
     <entry java-name="androidx/fragment/app/BackStackRecord" managed-name="AndroidX.Fragment.App.BackStackRecord, Xamarin.AndroidX.Fragment" managed-type-token-id="33554478" />
