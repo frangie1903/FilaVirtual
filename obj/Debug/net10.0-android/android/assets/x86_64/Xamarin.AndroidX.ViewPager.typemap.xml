@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.ViewPager" mvid="ec000372a7da4bbd8c4e11d24ea7a8d9">
+<api type="debug" assembly-name="Xamarin.AndroidX.ViewPager" mvid="6007882c3e1e463e9c8f3c78eaf17ce1">
   <java-to-managed>
     <entry java-name="androidx/viewpager/widget/PagerAdapter" managed-name="AndroidX.ViewPager.Widget.PagerAdapter, Xamarin.AndroidX.ViewPager" managed-type-token-id="33554462" />
     <entry java-name="androidx/viewpager/widget/PagerAdapter" managed-name="AndroidX.ViewPager.Widget.PagerAdapterInvoker, Xamarin.AndroidX.ViewPager" managed-type-token-id="33554463" />

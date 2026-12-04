@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Emoji2" mvid="caf998617b4443ad9a75088898741188">
+<api type="debug" assembly-name="Xamarin.AndroidX.Emoji2" mvid="59bec208de804cc2bbcd20a287809d11">
   <java-to-managed>
     <entry java-name="androidx/emoji2/text/DefaultEmojiCompatConfig" managed-name="AndroidX.Emoji2.Text.DefaultEmojiCompatConfig, Xamarin.AndroidX.Emoji2" managed-type-token-id="33554503" />
     <entry java-name="androidx/emoji2/text/DefaultEmojiCompatConfig$DefaultEmojiCompatConfigFactory" managed-name="AndroidX.Emoji2.Text.DefaultEmojiCompatConfig+DefaultEmojiCompatConfigFactory, Xamarin.AndroidX.Emoji2" managed-type-token-id="33554541" />

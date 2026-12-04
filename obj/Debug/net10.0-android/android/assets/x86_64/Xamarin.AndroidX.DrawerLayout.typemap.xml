@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.DrawerLayout" mvid="bb172c5cf161413b895b9f1cdd7bb58c">
+<api type="debug" assembly-name="Xamarin.AndroidX.DrawerLayout" mvid="63b529e85e7745e2954dde593caca2cb">
   <java-to-managed>
     <entry java-name="androidx/drawerlayout/widget/DrawerLayout" managed-name="AndroidX.DrawerLayout.Widget.DrawerLayout, Xamarin.AndroidX.DrawerLayout" managed-type-token-id="33554455" />
     <entry java-name="androidx/drawerlayout/widget/DrawerLayout$DrawerListener" managed-name="AndroidX.DrawerLayout.Widget.DrawerLayout+IDrawerListener, Xamarin.AndroidX.DrawerLayout" skip-in-java-to-managed="True" managed-type-token-id="33554457" />

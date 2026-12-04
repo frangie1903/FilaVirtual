@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FilaVirtual.Pages.EstadisticasPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Estadísticas"
+    BackgroundColor="#F5F7FC">
+
+    <ContentPage.Resources>
+        <Style TargetType="Border" x:Key="Tarjeta">
+            <Setter Property="Padding" Value="14" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Stroke" Value="#E5EAF2" />
+            <Setter Property="StrokeShape">
+                <Setter.Value>
+                    <RoundRectangle CornerRadius="12" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Label" x:Key="Valor">
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="TextColor" Value="#101828" />
+        </Style>
+        <Style TargetType="Label" x:Key="Etiqueta">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="TextColor" Value="#667085" />
+        </Style>
+        <Style TargetType="Picker">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#101828" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="10">
+
+            <Label Text="{Binding Titulo}" FontSize="24" FontAttributes="Bold" TextColor="#101828" />
+            <Label Text="Resumen de actividad de los tickets" FontSize="13" TextColor="#667085" />
+
+            <!-- FILTROS -->
+            <Picker
+                Title="Periodo"
+                ItemsSource="{Binding Periodos}"
+                SelectedItem="{Binding PeriodoSeleccionado}" />
+
+            <VerticalStackLayout Spacing="10" IsVisible="{Binding MostrarFiltros}">
+                <Picker
+                    Title="Negocio"
+                    ItemsSource="{Binding Negocios}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding NegocioFiltro}" />
+
+                <Picker
+                    Title="Sucursal"
+                    ItemsSource="{Binding Sucursales}"
+                    ItemDisplayBinding="{Binding Nombre}"
+                    SelectedItem="{Binding SucursalFiltro}" />
+            </VerticalStackLayout>
+
+            <!-- TARJETAS -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto"
+                  ColumnSpacing="10" RowSpacing="10">
+
+                <Border Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Total}" Style="{StaticResource Valor}" />
+                        <Label Text="Tickets" Style="{StaticResource Etiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Completados}" Style="{StaticResource Valor}" TextColor="#15803D" />
+                        <Label Text="Completados" Style="{StaticResource Etiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Cancelados}" Style="{StaticResource Valor}" TextColor="#B42318" />
+                        <Label Text="Cancelados" Style="{StaticResource Etiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding EnCurso}" Style="{StaticResource Valor}" TextColor="#087BF5" />
+                        <Label Text="En curso" Style="{StaticResource Etiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="2" Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding EsperaTexto}" Style="{StaticResource Valor}" />
+                        <Label Text="Espera promedio" Style="{StaticResource Etiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="2" Grid.Column="1" Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding AtencionTexto}" Style="{StaticResource Valor}" />
+                        <Label Text="Atención promedio" Style="{StaticResource Etiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Grid.Row="3" Grid.ColumnSpan="2" Style="{StaticResource Tarjeta}">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding HoraPicoTexto}" Style="{StaticResource Valor}" TextColor="#F79009" />
+                        <Label Text="Hora pico (más tickets)" Style="{StaticResource Etiqueta}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- GRÁFICO -->
+            <Border Style="{StaticResource Tarjeta}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Tickets por hora" FontSize="16" FontAttributes="Bold" TextColor="#101828" />
+                    <GraphicsView x:Name="Grafico" HeightRequest="200" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- SERVICIOS MÁS PEDIDOS -->
+            <Border Style="{StaticResource Tarjeta}" IsVisible="{Binding HayDatos}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Servicios más pedidos" FontSize="16" FontAttributes="Bold" TextColor="#101828" />
+
+                    <VerticalStackLayout Spacing="4" BindableLayout.ItemsSource="{Binding TopServicios}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="x:String">
+                                <Label Text="{Binding .}" FontSize="14" TextColor="#344054" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                Text="Exportar a CSV (Excel)"
+                BackgroundColor="#087BF5"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="12"
+                HeightRequest="50"
+                Margin="0,6,0,20"
+                Command="{Binding ExportarCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

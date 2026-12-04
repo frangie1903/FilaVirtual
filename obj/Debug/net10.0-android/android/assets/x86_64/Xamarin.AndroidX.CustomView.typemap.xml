@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.CustomView" mvid="0e2aacb48c81499ea5cc1c740229e365">
+<api type="debug" assembly-name="Xamarin.AndroidX.CustomView" mvid="8bdb1355fa714db6b589bc8398123d3f">
   <java-to-managed>
     <entry java-name="androidx/customview/widget/ExploreByTouchHelper" managed-name="AndroidX.CustomView.Widget.ExploreByTouchHelper, Xamarin.AndroidX.CustomView" managed-type-token-id="33554464" />
     <entry java-name="androidx/customview/widget/ExploreByTouchHelper" managed-name="AndroidX.CustomView.Widget.ExploreByTouchHelperInvoker, Xamarin.AndroidX.CustomView" managed-type-token-id="33554465" />

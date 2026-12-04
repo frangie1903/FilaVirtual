@@ -1,17 +1,25 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using FilaVirtual.Data;
+using Microsoft.Extensions.DependencyInjection;
 
-namespace FilaVirtual
+namespace FilaVirtual;
+
+public partial class App : Application
 {
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+    private readonly SQLiteDataService _database;
+    private readonly IServiceProvider _services;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+    public App(SQLiteDataService database, IServiceProvider services)
+    {
+        InitializeComponent();
+
+        _database = database;
+        _services = services;
+    }
+
+    protected override Window CreateWindow(
+        IActivationState? activationState)
+    {
+        // AppShell ahora recibe ISesionService, así que se crea desde DI.
+        return new Window(_services.GetRequiredService<AppShell>());
     }
 }

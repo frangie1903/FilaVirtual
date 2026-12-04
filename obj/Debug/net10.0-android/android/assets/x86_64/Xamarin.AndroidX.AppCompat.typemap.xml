@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.AppCompat" mvid="82c2708245f64d74bd34d5ae12429014">
+<api type="debug" assembly-name="Xamarin.AndroidX.AppCompat" mvid="a04ffcc4c4424790b90dbff6e60d430f">
   <java-to-managed>
     <entry java-name="androidx/appcompat/text/AllCapsTransformationMethod" managed-name="AndroidX.AppCompat.Text.AllCapsTransformationMethod, Xamarin.AndroidX.AppCompat" managed-type-token-id="33554514" />
     <entry java-name="androidx/appcompat/graphics/drawable/DrawerArrowDrawable" managed-name="AndroidX.AppCompat.Graphics.Drawable.DrawerArrowDrawable, Xamarin.AndroidX.AppCompat" managed-type-token-id="33554515" />

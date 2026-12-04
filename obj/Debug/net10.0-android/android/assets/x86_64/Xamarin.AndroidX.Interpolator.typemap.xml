@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Interpolator" mvid="f905d111db7e4cc3b5640af2298866d2">
+<api type="debug" assembly-name="Xamarin.AndroidX.Interpolator" mvid="d4e5cc39eae841328a60b704524a21ca">
   <java-to-managed>
     <entry java-name="androidx/interpolator/view/animation/FastOutLinearInInterpolator" managed-name="AndroidX.Interpolator.View.Animation.FastOutLinearInInterpolator, Xamarin.AndroidX.Interpolator" managed-type-token-id="33554436" />
     <entry java-name="androidx/interpolator/view/animation/FastOutSlowInInterpolator" managed-name="AndroidX.Interpolator.View.Animation.FastOutSlowInInterpolator, Xamarin.AndroidX.Interpolator" managed-type-token-id="33554437" />

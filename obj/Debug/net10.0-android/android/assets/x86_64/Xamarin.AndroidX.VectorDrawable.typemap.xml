@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.VectorDrawable" mvid="8707a4905a4243faa05d4c44499c6492">
+<api type="debug" assembly-name="Xamarin.AndroidX.VectorDrawable" mvid="60a7614a5a62407fb5bccecdf060142a">
   <java-to-managed>
     <entry java-name="androidx/vectordrawable/graphics/drawable/VectorDrawableCommon" managed-name="AndroidX.VectorDrawable.Graphics.Drawable.VectorDrawableCommon, Xamarin.AndroidX.VectorDrawable" managed-type-token-id="33554445" />
     <entry java-name="androidx/vectordrawable/graphics/drawable/VectorDrawableCommon" managed-name="AndroidX.VectorDrawable.Graphics.Drawable.VectorDrawableCommonInvoker, Xamarin.AndroidX.VectorDrawable" managed-type-token-id="33554446" />

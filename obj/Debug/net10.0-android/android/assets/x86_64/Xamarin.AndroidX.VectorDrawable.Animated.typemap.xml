@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.VectorDrawable.Animated" mvid="0a8e76c187cb4cec8cef6486a6539a14">
+<api type="debug" assembly-name="Xamarin.AndroidX.VectorDrawable.Animated" mvid="eb0b76d3bfb844c4b2f2024a86240eb2">
   <java-to-managed>
     <entry java-name="androidx/vectordrawable/graphics/drawable/AnimatedVectorDrawableCompat" managed-name="AndroidX.VectorDrawable.Graphics.Drawable.AnimatedVectorDrawableCompat, Xamarin.AndroidX.VectorDrawable.Animated" managed-type-token-id="33554443" />
     <entry java-name="androidx/vectordrawable/graphics/drawable/AnimationUtilsCompat" managed-name="AndroidX.VectorDrawable.Graphics.Drawable.AnimationUtilsCompat, Xamarin.AndroidX.VectorDrawable.Animated" managed-type-token-id="33554444" />

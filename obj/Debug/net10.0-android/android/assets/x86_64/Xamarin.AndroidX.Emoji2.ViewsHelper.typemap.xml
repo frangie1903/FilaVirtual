@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Emoji2.ViewsHelper" mvid="eab28de890204cf4a4c555a06af7e9e5">
+<api type="debug" assembly-name="Xamarin.AndroidX.Emoji2.ViewsHelper" mvid="a38416ab339040b58e2536df19bc1248">
   <java-to-managed>
     <entry java-name="androidx/emoji2/viewsintegration/EmojiEditTextHelper" managed-name="AndroidX.Emoji2.ViewsIntegration.EmojiEditTextHelper, Xamarin.AndroidX.Emoji2.ViewsHelper" managed-type-token-id="33554435" />
     <entry java-name="androidx/emoji2/viewsintegration/EmojiTextViewHelper" managed-name="AndroidX.Emoji2.ViewsIntegration.EmojiTextViewHelper, Xamarin.AndroidX.Emoji2.ViewsHelper" managed-type-token-id="33554436" />

@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Fragment.Ktx" mvid="feaab69a6d604bd4bd7d2a94728fe6ce">
+<api type="debug" assembly-name="Xamarin.AndroidX.Fragment.Ktx" mvid="fa67df1a69764ccd8027509d300d034c">
   <java-to-managed>
     <entry java-name="androidx/fragment/app/FragmentKt" managed-name="AndroidX.Fragment.App.FragmentKt, Xamarin.AndroidX.Fragment.Ktx" managed-type-token-id="33554435" />
     <entry java-name="androidx/fragment/app/FragmentManagerKt" managed-name="AndroidX.Fragment.App.FragmentManagerKt, Xamarin.AndroidX.Fragment.Ktx" managed-type-token-id="33554436" />

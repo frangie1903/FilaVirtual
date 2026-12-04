@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Lifecycle.Process" mvid="f1fcb726336d490aba3a324f61cf3e3f">
+<api type="debug" assembly-name="Xamarin.AndroidX.Lifecycle.Process" mvid="5b904286ec51451884c8890adfbb9852">
   <java-to-managed>
     <entry java-name="androidx/lifecycle/ProcessLifecycleInitializer" managed-name="AndroidX.Lifecycle.ProcessLifecycleInitializer, Xamarin.AndroidX.Lifecycle.Process" managed-type-token-id="33554435" />
     <entry java-name="androidx/lifecycle/ProcessLifecycleOwner" managed-name="AndroidX.Lifecycle.ProcessLifecycleOwner, Xamarin.AndroidX.Lifecycle.Process" managed-type-token-id="33554436" />

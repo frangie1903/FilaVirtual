@@ -9,6 +9,11 @@ build_property.MauiXamlNoWarn =
 build_property.EnableMauiXamlDiagnostics = true
 build_property.MauiXamlLineInfo = 
 build_property.Configuration = Debug
+build_property.MvvmToolkitEnableINotifyPropertyChangingSupport = true
+build_property._MvvmToolkitIsUsingWindowsRuntimePack = false
+build_property.CsWinRTComponent = 
+build_property.CsWinRTAotOptimizerEnabled = 
+build_property.CsWinRTAotWarningLevel = 
 build_property.TargetFramework = net10.0-android
 build_property.TargetFrameworkIdentifier = .NETCoreApp
 build_property.TargetFrameworkVersion = v10.0
@@ -57,6 +62,26 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
+[C:/Proyecto/FilaVirtual/FilaVirtual/Pages/ColaNegocioPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.ColaNegocioPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\ColaNegocioPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\ColaNegocioPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Proyecto/FilaVirtual/FilaVirtual/Pages/EstadisticasPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.EstadisticasPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\EstadisticasPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\EstadisticasPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
 [C:/Proyecto/FilaVirtual/FilaVirtual/Pages/HomePage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.HomePage.xaml
@@ -77,11 +102,51 @@ build_metadata.AdditionalFiles.NoWarn =
 build_metadata.AdditionalFiles.EnableDiagnostics = 
 build_metadata.AdditionalFiles.LineInfo = 
 
+[C:/Proyecto/FilaVirtual/FilaVirtual/Pages/NuevoTicketPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.NuevoTicketPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\NuevoTicketPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\NuevoTicketPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
 [C:/Proyecto/FilaVirtual/FilaVirtual/Pages/QrScannerPage.xaml]
 build_metadata.AdditionalFiles.GenKind = Xaml
 build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.QrScannerPage.xaml
 build_metadata.AdditionalFiles.TargetPath = Pages\QrScannerPage.xaml
 build_metadata.AdditionalFiles.RelativePath = Pages\QrScannerPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Proyecto/FilaVirtual/FilaVirtual/Pages/QrSucursalPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.QrSucursalPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\QrSucursalPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\QrSucursalPage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Proyecto/FilaVirtual/FilaVirtual/Pages/RegistroClientePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.RegistroClientePage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\RegistroClientePage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\RegistroClientePage.xaml
+build_metadata.AdditionalFiles.Inflator = SourceGen
+build_metadata.AdditionalFiles.NoWarn = 
+build_metadata.AdditionalFiles.EnableDiagnostics = 
+build_metadata.AdditionalFiles.LineInfo = 
+
+[C:/Proyecto/FilaVirtual/FilaVirtual/Pages/RegistroNegocioPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = FilaVirtual.Pages.RegistroNegocioPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Pages\RegistroNegocioPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Pages\RegistroNegocioPage.xaml
 build_metadata.AdditionalFiles.Inflator = SourceGen
 build_metadata.AdditionalFiles.NoWarn = 
 build_metadata.AdditionalFiles.EnableDiagnostics = 

@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Collection.Jvm" mvid="586ea3969001461bb9a048678b4e2ca8">
+<api type="debug" assembly-name="Xamarin.AndroidX.Collection.Jvm" mvid="bfb90c2c045a46dcb268a603003a0399">
   <java-to-managed>
     <entry java-name="androidx/collection/ArrayMap" managed-name="AndroidX.Collection.ArrayMap, Xamarin.AndroidX.Collection.Jvm" managed-type-token-id="33554466" />
     <entry java-name="androidx/collection/ArrayMapKt" managed-name="AndroidX.Collection.ArrayMapKt, Xamarin.AndroidX.Collection.Jvm" managed-type-token-id="33554467" />

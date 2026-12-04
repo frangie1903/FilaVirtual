@@ -1,4 +1,4 @@
-<api type="debug" assembly-name="Xamarin.AndroidX.Loader" mvid="aa65e9ef641d4dfdb53fa11053b659dd">
+<api type="debug" assembly-name="Xamarin.AndroidX.Loader" mvid="07bb80de06154babaccc48281130a985">
   <java-to-managed>
     <entry java-name="androidx/loader/content/AsyncTaskLoader" managed-name="AndroidX.Loader.Content.AsyncTaskLoader, Xamarin.AndroidX.Loader" managed-type-token-id="33554449" />
     <entry java-name="androidx/loader/content/AsyncTaskLoader" managed-name="AndroidX.Loader.Content.AsyncTaskLoaderInvoker, Xamarin.AndroidX.Loader" managed-type-token-id="33554450" />
